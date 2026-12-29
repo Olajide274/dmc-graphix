@@ -3,6 +3,7 @@ import type { Metadata, Viewport } from 'next'
 import { Manrope, Syne } from 'next/font/google'
 import { SiteFooter } from '@/components/site-footer'
 import { SiteHeader } from '@/components/site-header'
+import { shareImage, siteDescription, siteName, siteUrl } from '@/lib/seo'
 import './globals.css'
 
 const syne = Syne({
@@ -17,17 +18,49 @@ const manrope = Manrope({
   display: 'swap',
 })
 
+const defaultTitle = 'DMC Graphix Studios — Design, video and AI-assisted films'
+
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: {
-    default: 'DMC Graphix Studios — Design, video and AI-assisted films',
+    default: defaultTitle,
     template: '%s — DMC Graphix Studios',
   },
-  description:
-    'Design, video and AI-assisted films by DMC Graphix Studios, a creative studio in Kaduna, Nigeria.',
-  applicationName: 'DMC Graphix Studios',
+  description: siteDescription,
+  applicationName: siteName,
+  keywords: [
+    'graphic design',
+    'video editing',
+    'AI-assisted films',
+    'concept commercials',
+    'Kaduna',
+    'Nigeria',
+    'DMC Graphix Studios',
+  ],
+  authors: [{ name: siteName }],
+  creator: siteName,
+  alternates: { canonical: '/' },
+  openGraph: {
+    type: 'website',
+    locale: 'en_NG',
+    url: '/',
+    siteName,
+    title: defaultTitle,
+    description: siteDescription,
+    images: [shareImage],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: defaultTitle,
+    description: siteDescription,
+    images: [shareImage],
+  },
 }
 
 export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  viewportFit: 'cover',
   colorScheme: 'dark',
   themeColor: '#000000',
 }
@@ -38,7 +71,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className="bg-background">
+    <html lang="en" className="bg-background" data-scroll-behavior="smooth">
       <body
         className={`${syne.variable} ${manrope.variable} min-h-svh bg-background font-sans text-foreground antialiased`}
       >
