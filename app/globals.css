@@ -1,0 +1,136 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-gold: var(--gold);
+  --color-gold-highlight: var(--gold-highlight);
+  --color-gold-deep: var(--gold-deep);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-syne), ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+  color-scheme: dark;
+  --background: #000000;
+  --foreground: #f6f1e4;
+  --surface: #0f0d08;
+  --gold: #e9b323;
+  --gold-highlight: #ffdd6b;
+  --gold-deep: #9a6b08;
+  --card: #0f0d08;
+  --card-foreground: #f6f1e4;
+  --popover: #0f0d08;
+  --popover-foreground: #f6f1e4;
+  --primary: #e9b323;
+  --primary-foreground: #000000;
+  --secondary: #0f0d08;
+  --secondary-foreground: #f6f1e4;
+  --muted: #0f0d08;
+  --muted-foreground: rgb(246 241 228 / 0.65);
+  --accent: #e9b323;
+  --accent-foreground: #000000;
+  --destructive: #e9b323;
+  --border: rgb(233 179 35 / 0.18);
+  --input: rgb(246 241 228 / 0.18);
+  --ring: #ffdd6b;
+  --radius: 0rem;
+}
+
+@layer base {
+  html {
+    background-color: var(--background);
+    overflow-x: clip;
+    scroll-behavior: smooth;
+  }
+
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+    overflow-x: clip;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: var(--gold);
+    color: #000000;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--gold-highlight);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+@utility gold-fill {
+  background-image: linear-gradient(
+    120deg,
+    var(--gold-highlight) 0%,
+    var(--gold) 48%,
+    var(--gold-deep) 100%
+  );
+}
+
+@utility gold-rule {
+  background-image: linear-gradient(
+    90deg,
+    var(--gold-deep) 0%,
+    var(--gold) 45%,
+    var(--gold-highlight) 100%
+  );
+}
+
+/* Hero work figure: the frame and its caption share one width, capped so the
+   4:5 frame never overflows its grid column or the viewport height. */
+.hero-figure {
+  width: min(100%, 14rem, 36svh);
+}
+
+@media (min-width: 768px) {
+  .hero-figure {
+    width: min(100%, 21rem, 38svh);
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero-figure {
+    width: min(100%, 28.8rem, 50svh, calc(50vw - 60px));
+  }
+}
