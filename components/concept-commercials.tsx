@@ -51,14 +51,15 @@ export function ConceptCommercials({ works }: { works: ConceptCommercial[] }) {
                     fromLeft ? 'lg:col-span-7 lg:col-start-1' : 'lg:col-span-7 lg:col-start-6',
                   )}
                 >
-                  <figure className="relative overflow-hidden border border-gold/25 bg-surface">
-                    <div className="relative aspect-[4/5] w-full sm:aspect-[4/3] lg:aspect-[5/4]">
+                  <figure className="flex items-center justify-center border border-gold/25 bg-surface p-3 md:p-4">
+                    <div className="relative max-w-full">
                       <Image
                         src={work.src}
                         alt={work.alt}
-                        fill
+                        width={work.width}
+                        height={work.height}
                         sizes="(min-width: 1024px) 56vw, 100vw"
-                        className="object-cover"
+                        className="h-auto max-h-[78svh] w-auto max-w-full object-contain"
                       />
                       {work.videoUrl ? (
                         <button

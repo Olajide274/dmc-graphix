@@ -4,13 +4,15 @@ import { ClosingBand } from '@/components/closing-band'
 import { PageHeading } from '@/components/page-heading'
 import { Reveal } from '@/components/reveal'
 import { services } from '@/lib/content'
+import { pageMetadata } from '@/lib/seo'
 import { cn } from '@/lib/utils'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Services',
   description:
     'Graphic design, video editing, AI-assisted films and commercials, and social media content from DMC Graphix Studios in Kaduna, Nigeria.',
-}
+  path: '/services',
+})
 
 export default function ServicesPage() {
   return (

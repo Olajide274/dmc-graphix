@@ -100,6 +100,7 @@ export function SiteHeader() {
             width={site.logo.width}
             height={site.logo.height}
             sizes="48px"
+            loading="eager"
             className="h-10 w-auto object-contain"
           />
         </Link>

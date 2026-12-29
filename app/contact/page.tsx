@@ -4,12 +4,14 @@ import { ContactForm } from '@/components/contact-form'
 import { PageHeading } from '@/components/page-heading'
 import { Reveal } from '@/components/reveal'
 import { contactEntries } from '@/lib/content'
+import { pageMetadata } from '@/lib/seo'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Contact',
   description:
     'Contact DMC Graphix Studios in Kaduna, Nigeria: WhatsApp 07038396984, phone 09117474801, email, TikTok and LinkedIn.',
-}
+  path: '/contact',
+})
 
 export default function ContactPage() {
   return (

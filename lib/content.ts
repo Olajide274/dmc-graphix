@@ -62,6 +62,8 @@ export type Work = {
   width: number
   height: number
   alt: string
+  /** Optional portrait crop shown below 768px, e.g. the hero's hotel still. */
+  mobileSrc?: string
 }
 
 export type ConceptCommercial = Work & {
@@ -135,7 +137,8 @@ const filmAzureHotel: ConceptCommercial = {
   src: '/images/film-azure-hotel.jpg',
   width: 1100,
   height: 619,
-  alt: 'Azure Crown Hotel concept commercial still: white bedding beside a wide window looking out over the city in soft daylight.',
+  alt: 'Azure Crown Hotel concept commercial still: crisp white bedding beside a warm lamp, beige curtains and a bright window.',
+  mobileSrc: '/images/film-azure-hotel-mobile.jpg',
   blurb: 'Comfort and premium accommodation.',
   // Paste a video URL here to show a play button on this still.
   videoUrl: '',
@@ -172,6 +175,18 @@ export const novel = {
   url: 'https://wbnv.in/a/c4kHkq6',
   blurb:
     'Ryan Cairo carries an incomplete, forbidden technology into a world ruled by strength, with one directive: survive, adapt, evolve.',
+  cover: {
+    src: '/images/nano-engine.jpg',
+    width: 721,
+    height: 1084,
+    alt: 'Nano Engine book cover: a silver-haired hero in glowing purple and blue cybernetic armour holds a crackling wire above a neon city, beneath the title Nano Engine.',
+  },
+  back: {
+    src: '/images/nano-engine-back.jpg',
+    width: 721,
+    height: 1084,
+    alt: 'Nano Engine back cover: the synopsis printed on a purple circuit-board background, ending with DMC Graphix Studios.',
+  },
 } as const
 
 export const about = {

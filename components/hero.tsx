@@ -1,12 +1,14 @@
 'use client'
 
 import Image from 'next/image'
-import { useEffect, useState } from 'react'
+import { Fragment, useEffect, useState } from 'react'
 import { ButtonLink } from '@/components/button-link'
 import { site, type Work } from '@/lib/content'
 import { cn } from '@/lib/utils'
 
 const SLIDE_INTERVAL_MS = 2000
+
+const MOBILE_FADE_MASK = 'linear-gradient(to bottom, #000 62%, transparent 100%)'
 
 export function Hero({ works }: { works: Work[] }) {
   const [index, setIndex] = useState(0)
@@ -25,26 +27,69 @@ export function Hero({ works }: { works: Work[] }) {
       aria-labelledby="hero-heading"
       className="relative isolate flex min-h-svh items-end overflow-hidden bg-background"
     >
-      {works.map((work, i) => (
-        <Image
-          key={work.src}
-          src={work.src}
-          alt=""
-          fill
-          sizes="100vw"
-          preload={i === 0}
-          loading={i === 0 ? undefined : 'eager'}
-          aria-hidden="true"
-          className={cn(
-            'object-cover transition-opacity duration-[600ms] ease-in-out',
-            i === index ? 'opacity-100' : 'opacity-0',
-          )}
-        />
-      ))}
+      {works.map((work, i) => {
+        const active = i === index
+        const fade = cn(
+          'transition-opacity duration-[600ms] ease-in-out motion-reduce:transition-none',
+          active ? 'opacity-100' : 'opacity-0',
+        )
+
+        if (work.mobileSrc) {
+          return (
+            <Fragment key={work.src}>
+              <Image
+                src={work.src}
+                alt={work.alt}
+                fill
+                sizes="100vw"
+                preload
+                className={cn(fade, 'hidden object-cover md:block')}
+              />
+              <div
+                className={cn('absolute inset-x-0 top-0 h-[65%] overflow-hidden md:hidden', fade)}
+                aria-hidden={!active}
+              >
+                <Image
+                  src={work.mobileSrc}
+                  alt={work.alt}
+                  fill
+                  sizes="100vw"
+                  preload
+                  className="object-cover object-bottom"
+                  style={{
+                    maskImage: MOBILE_FADE_MASK,
+                    WebkitMaskImage: MOBILE_FADE_MASK,
+                  }}
+                />
+              </div>
+            </Fragment>
+          )
+        }
+
+        return (
+          <Image
+            key={work.src}
+            src={work.src}
+            alt={work.alt}
+            fill
+            sizes="100vw"
+            preload
+            className={cn(fade, 'object-cover')}
+          />
+        )
+      })}
 
       <div
-        className="absolute inset-0 bg-linear-to-t from-background via-background/75 to-background/15"
+        className="absolute inset-0 hidden bg-linear-to-t from-background via-background/75 to-background/15 md:block"
         aria-hidden="true"
+      />
+      <div
+        className="absolute inset-0 md:hidden"
+        aria-hidden="true"
+        style={{
+          background:
+            'linear-gradient(to top, var(--background) 0%, color-mix(in srgb, var(--background) 82%, transparent) 26%, transparent 56%)',
+        }}
       />
 
       <div className="relative mx-auto w-full max-w-[1400px] px-5 pb-10 md:px-10 md:pb-16">

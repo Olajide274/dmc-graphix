@@ -4,12 +4,14 @@ import { ClosingBand } from '@/components/closing-band'
 import { PageHeading } from '@/components/page-heading'
 import { Reveal } from '@/components/reveal'
 import { about } from '@/lib/content'
+import { pageMetadata } from '@/lib/seo'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'About',
   description:
     'DMC Graphix Studios is a creative production studio in Kaduna, Nigeria, making design, video and AI-assisted films for clients nationwide.',
-}
+  path: '/about',
+})
 
 export default function AboutPage() {
   return (
