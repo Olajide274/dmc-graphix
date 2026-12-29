@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowUpRight } from 'lucide-react'
-import { navItems, site } from '@/lib/content'
+import { navItems, site, socials } from '@/lib/content'
 
 export function SiteFooter() {
   const year = new Date().getFullYear()
@@ -12,12 +12,12 @@ export function SiteFooter() {
         <div className="md:col-span-5">
           <Link href="/" className="inline-block" aria-label="DMC Graphix Studios — home">
             <Image
-              src="/images/logo-trim.jpg"
+              src={site.logo.src}
               alt="DMC Graphix Studios"
-              width={1131}
-              height={970}
+              width={site.logo.width}
+              height={site.logo.height}
               sizes="(min-width: 768px) 200px, 170px"
-              className="h-auto w-[170px] md:w-[200px]"
+              className="h-auto w-[170px] object-contain md:w-[200px]"
             />
           </Link>
           <p className="mt-5 max-w-sm text-sm leading-relaxed text-foreground/65">
@@ -53,6 +53,23 @@ export function SiteFooter() {
             <ArrowUpRight className="size-4 text-gold" aria-hidden="true" />
           </a>
           <p className="mt-5 text-sm text-foreground/65">{site.location}</p>
+
+          <h2 className="mt-7 font-display text-sm font-semibold tracking-tight text-gold">Follow</h2>
+          <ul className="mt-3 flex flex-col gap-2 text-sm text-foreground/70">
+            {socials.map((social) => (
+              <li key={social.href}>
+                <a
+                  href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 transition-colors hover:text-gold-highlight"
+                >
+                  {social.label}
+                  <ArrowUpRight className="size-3.5 text-gold" aria-hidden="true" />
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
 

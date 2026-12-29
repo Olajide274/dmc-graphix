@@ -34,7 +34,7 @@ export function SiteHeader() {
       setScrolled(false)
       return
     }
-    const onScroll = () => setScrolled(window.scrollY > 24)
+    const onScroll = () => setScrolled(window.scrollY > 12)
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
@@ -85,20 +85,22 @@ export function SiteHeader() {
   return (
     <header
       className={cn(
-        'top-0 z-50 border-b transition-[background-color,border-color] duration-300 motion-reduce:transition-none',
+        'top-0 z-50 transition-[background-color] duration-300 after:pointer-events-none after:absolute after:inset-x-0 after:bottom-0 after:h-px after:transition-colors after:duration-300 motion-reduce:transition-none motion-reduce:after:transition-none',
         isHome ? 'fixed inset-x-0' : 'sticky',
-        solid ? 'border-gold/15 bg-background' : 'border-transparent bg-transparent',
+        solid
+          ? 'bg-background after:bg-gold/15'
+          : 'bg-linear-to-b from-background/90 via-background/50 to-transparent after:bg-transparent',
       )}
     >
-      <div className="mx-auto flex h-14 w-full max-w-[1400px] items-center justify-between gap-4 px-5 md:h-20 md:px-10">
-        <Link href="/" className="flex items-center" aria-label="DMC Graphix Studios — home">
+      <div className="mx-auto flex h-16 w-full max-w-[1400px] items-center justify-between gap-4 px-5 md:px-10">
+        <Link href="/" className="flex h-full items-center" aria-label="DMC Graphix Studios — home">
           <Image
-            src="/images/logo-mark.jpg"
+            src={site.logo.src}
             alt="DMC Graphix Studios"
-            width={1102}
-            height={662}
-            sizes="120px"
-            className="h-10 w-auto md:h-12"
+            width={site.logo.width}
+            height={site.logo.height}
+            sizes="48px"
+            className="h-10 w-auto object-contain"
           />
         </Link>
 
@@ -140,9 +142,9 @@ export function SiteHeader() {
           aria-expanded={open}
           aria-controls="mobile-menu"
           aria-label="Open menu"
-          className="inline-flex size-11 items-center justify-center border border-gold/25 text-foreground transition-colors hover:border-gold hover:text-gold-highlight md:hidden"
+          className="-mr-2.5 inline-flex size-11 items-center justify-center text-foreground transition-colors hover:text-gold-highlight md:hidden"
         >
-          <Menu className="size-5" aria-hidden="true" />
+          <Menu className="size-6" aria-hidden="true" />
         </button>
       </div>
 
@@ -160,20 +162,20 @@ export function SiteHeader() {
             exit={{ opacity: 0 }}
             transition={{ duration: reduced ? 0 : 0.25, ease: 'easeOut' }}
           >
-            <div className="mx-auto flex h-14 w-full max-w-[1400px] items-center justify-between px-5">
+            <div className="mx-auto flex h-16 w-full max-w-[1400px] items-center justify-between px-5">
               <Link
                 href="/"
                 onClick={() => setOpen(false)}
                 aria-label="DMC Graphix Studios — home"
-                className="flex items-center"
+                className="flex h-full items-center"
               >
                 <Image
-                  src="/images/logo-mark.jpg"
+                  src={site.logo.src}
                   alt="DMC Graphix Studios"
-                  width={1102}
-                  height={662}
-                  sizes="120px"
-                  className="h-10 w-auto"
+                  width={site.logo.width}
+                  height={site.logo.height}
+                  sizes="48px"
+                  className="h-10 w-auto object-contain"
                 />
               </Link>
               <button
@@ -181,9 +183,9 @@ export function SiteHeader() {
                 type="button"
                 onClick={() => setOpen(false)}
                 aria-label="Close menu"
-                className="inline-flex size-11 items-center justify-center border border-gold/25 text-foreground transition-colors hover:border-gold hover:text-gold-highlight"
+                className="-mr-2.5 inline-flex size-11 items-center justify-center text-foreground transition-colors hover:text-gold-highlight"
               >
-                <X className="size-5" aria-hidden="true" />
+                <X className="size-6" aria-hidden="true" />
               </button>
             </div>
 

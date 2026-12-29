@@ -23,7 +23,7 @@ export function ConceptCommercials({ works }: { works: ConceptCommercial[] }) {
     <section
       id="commercials"
       aria-labelledby="commercials-heading"
-      className="scroll-mt-14 bg-background py-20 md:scroll-mt-20 md:py-28"
+      className="scroll-mt-16 bg-background py-20 md:py-28"
     >
       <div className="mx-auto w-full max-w-[1400px] px-5 md:px-10">
         <div className="mb-10 flex items-end gap-5 md:mb-16">

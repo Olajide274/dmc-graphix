@@ -1,54 +1,43 @@
 'use client'
 
 import Image from 'next/image'
-import { useReducedMotion } from 'framer-motion'
 import { useEffect, useState } from 'react'
 import { ButtonLink } from '@/components/button-link'
 import { site, type Work } from '@/lib/content'
 import { cn } from '@/lib/utils'
 
-const SLIDE_INTERVAL_MS = 2600
+const SLIDE_INTERVAL_MS = 2000
 
 export function Hero({ works }: { works: Work[] }) {
-  const prefersReduced = useReducedMotion()
-  const [mounted, setMounted] = useState(false)
   const [index, setIndex] = useState(0)
+  const count = works.length
 
   useEffect(() => {
-    setMounted(true)
-  }, [])
-
-  useEffect(() => {
-    if (prefersReduced) return
+    if (count < 2) return
     const timer = window.setInterval(() => {
-      setIndex((current) => (current + 1) % works.length)
+      setIndex((current) => (current + 1) % count)
     }, SLIDE_INTERVAL_MS)
     return () => window.clearInterval(timer)
-  }, [prefersReduced, works.length])
-
-  // Read the preference only after mount so server and client markup stay identical.
-  const reduced = mounted && !!prefersReduced
-  const stills = reduced ? works.slice(0, 1) : works
-  const activeIndex = reduced ? 0 : index % works.length
+  }, [count])
 
   return (
     <section
       aria-labelledby="hero-heading"
       className="relative isolate flex min-h-svh items-end overflow-hidden bg-background"
     >
-      {stills.map((work, i) => (
+      {works.map((work, i) => (
         <Image
           key={work.src}
           src={work.src}
           alt=""
           fill
           sizes="100vw"
-          preload
+          preload={i === 0}
+          loading={i === 0 ? undefined : 'eager'}
           aria-hidden="true"
           className={cn(
-            'object-cover',
-            !reduced && 'transition-opacity duration-[600ms] ease-in-out',
-            i === activeIndex ? 'opacity-100' : 'opacity-0',
+            'object-cover transition-opacity duration-[600ms] ease-in-out',
+            i === index ? 'opacity-100' : 'opacity-0',
           )}
         />
       ))}

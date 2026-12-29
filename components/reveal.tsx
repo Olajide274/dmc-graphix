@@ -1,7 +1,8 @@
 'use client'
 
-import { motion, useReducedMotion } from 'framer-motion'
+import { useEffect, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
+import { cn } from '@/lib/utils'
 
 type RevealProps = {
   children: ReactNode
@@ -11,17 +12,48 @@ type RevealProps = {
 }
 
 export function Reveal({ children, from = 'left', delay = 0, className }: RevealProps) {
-  const reduced = useReducedMotion()
+  const ref = useRef<HTMLDivElement>(null)
+  const [waiting, setWaiting] = useState(false)
+
+  // Content renders visible and is hidden only after the browser has both
+  // JavaScript and IntersectionObserver, so a slow or failed script never
+  // leaves the page blank.
+  useEffect(() => {
+    const node = ref.current
+    if (!node || typeof IntersectionObserver === 'undefined') return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    if (node.getBoundingClientRect().top < window.innerHeight) return
+
+    setWaiting(true)
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setWaiting(false)
+          observer.disconnect()
+        }
+      },
+      { threshold: 0.1 },
+    )
+    observer.observe(node)
+    return () => observer.disconnect()
+  }, [])
+
+  const offset = from === 'left' ? '-56px' : '56px'
 
   return (
-    <motion.div
-      className={className}
-      initial={{ opacity: 0, x: from === 'left' ? -56 : 56 }}
-      whileInView={{ opacity: 1, x: 0 }}
-      viewport={{ once: true, amount: 0.2 }}
-      transition={{ duration: reduced ? 0 : 0.6, ease: 'easeOut', delay: reduced ? 0 : delay }}
+    <div
+      ref={ref}
+      className={cn(
+        'transition-[opacity,transform] duration-[600ms] ease-out motion-reduce:transition-none',
+        className,
+      )}
+      style={{
+        opacity: waiting ? 0 : 1,
+        transform: waiting ? `translateX(${offset})` : 'none',
+        transitionDelay: `${delay}s`,
+      }}
     >
       {children}
-    </motion.div>
+    </div>
   )
 }
