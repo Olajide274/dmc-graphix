@@ -116,21 +116,3 @@
     var(--gold-highlight) 100%
   );
 }
-
-/* Hero work figure: the frame and its caption share one width, capped so the
-   4:5 frame never overflows its grid column or the viewport height. */
-.hero-figure {
-  width: min(100%, 14rem, 36svh);
-}
-
-@media (min-width: 768px) {
-  .hero-figure {
-    width: min(100%, 21rem, 38svh);
-  }
-}
-
-@media (min-width: 1024px) {
-  .hero-figure {
-    width: min(100%, 28.8rem, 50svh, calc(50vw - 60px));
-  }
-}

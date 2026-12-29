@@ -19,13 +19,28 @@ export function SiteHeader() {
   const pathname = usePathname()
   const reduced = useReducedMotion()
   const [open, setOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
   const menuButtonRef = useRef<HTMLButtonElement>(null)
   const closeButtonRef = useRef<HTMLButtonElement>(null)
   const panelRef = useRef<HTMLDivElement>(null)
+  const isHome = pathname === '/'
 
   useEffect(() => {
     setOpen(false)
   }, [pathname])
+
+  useEffect(() => {
+    if (!isHome) {
+      setScrolled(false)
+      return
+    }
+    const onScroll = () => setScrolled(window.scrollY > 24)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [isHome])
+
+  const solid = !isHome || scrolled
 
   useEffect(() => {
     if (!open) return
@@ -68,8 +83,14 @@ export function SiteHeader() {
   }, [open])
 
   return (
-    <header className="sticky top-0 z-50 border-b border-gold/15 bg-background">
-      <div className="mx-auto flex h-16 w-full max-w-[1400px] items-center justify-between gap-4 px-5 md:h-20 md:px-10">
+    <header
+      className={cn(
+        'top-0 z-50 border-b transition-[background-color,border-color] duration-300 motion-reduce:transition-none',
+        isHome ? 'fixed inset-x-0' : 'sticky',
+        solid ? 'border-gold/15 bg-background' : 'border-transparent bg-transparent',
+      )}
+    >
+      <div className="mx-auto flex h-14 w-full max-w-[1400px] items-center justify-between gap-4 px-5 md:h-20 md:px-10">
         <Link href="/" className="flex items-center" aria-label="DMC Graphix Studios — home">
           <Image
             src="/images/logo-mark.jpg"
@@ -139,7 +160,7 @@ export function SiteHeader() {
             exit={{ opacity: 0 }}
             transition={{ duration: reduced ? 0 : 0.25, ease: 'easeOut' }}
           >
-            <div className="mx-auto flex h-16 w-full max-w-[1400px] items-center justify-between px-5">
+            <div className="mx-auto flex h-14 w-full max-w-[1400px] items-center justify-between px-5">
               <Link
                 href="/"
                 onClick={() => setOpen(false)}
@@ -166,7 +187,7 @@ export function SiteHeader() {
               </button>
             </div>
 
-            <nav aria-label="Mobile" className="flex flex-1 flex-col justify-center px-5">
+            <nav aria-label="Mobile" className="flex flex-1 flex-col overflow-y-auto px-5 pt-6">
               {navItems.map((item, i) => {
                 const current = isCurrent(pathname, item.href)
                 return (

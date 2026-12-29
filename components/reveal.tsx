@@ -16,7 +16,7 @@ export function Reveal({ children, from = 'left', delay = 0, className }: Reveal
   return (
     <motion.div
       className={className}
-      initial={reduced ? false : { opacity: 0, x: from === 'left' ? -56 : 56 }}
+      initial={{ opacity: 0, x: from === 'left' ? -56 : 56 }}
       whileInView={{ opacity: 1, x: 0 }}
       viewport={{ once: true, amount: 0.2 }}
       transition={{ duration: reduced ? 0 : 0.6, ease: 'easeOut', delay: reduced ? 0 : delay }}
