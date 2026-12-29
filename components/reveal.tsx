@@ -1,8 +1,8 @@
 'use client'
 
+import { motion, useInView, useReducedMotion } from 'framer-motion'
 import { useEffect, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
-import { cn } from '@/lib/utils'
 
 type RevealProps = {
   children: ReactNode
@@ -11,49 +11,34 @@ type RevealProps = {
   className?: string
 }
 
+const EASE = [0.25, 0.1, 0.25, 1] as const
+
 export function Reveal({ children, from = 'left', delay = 0, className }: RevealProps) {
   const ref = useRef<HTMLDivElement>(null)
-  const [waiting, setWaiting] = useState(false)
+  const reduced = useReducedMotion()
+  const inView = useInView(ref, { once: true, amount: 0.15 })
+  const [armed, setArmed] = useState(false)
 
-  // Content renders visible and is hidden only after the browser has both
-  // JavaScript and IntersectionObserver, so a slow or failed script never
-  // leaves the page blank.
+  // Content renders visible and is hidden only once JavaScript is running, so a
+  // slow or failed script never leaves the page blank.
   useEffect(() => {
     const node = ref.current
-    if (!node || typeof IntersectionObserver === 'undefined') return
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    if (node.getBoundingClientRect().top < window.innerHeight) return
+    if (!node || reduced) return
+    if (node.getBoundingClientRect().top >= window.innerHeight) setArmed(true)
+  }, [reduced])
 
-    setWaiting(true)
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) {
-          setWaiting(false)
-          observer.disconnect()
-        }
-      },
-      { threshold: 0, rootMargin: '0px 0px 12% 0px' },
-    )
-    observer.observe(node)
-    return () => observer.disconnect()
-  }, [])
-
-  const offset = from === 'left' ? '-56px' : '56px'
+  const hidden = armed && !inView && !reduced
+  const offset = from === 'left' ? -56 : 56
 
   return (
-    <div
+    <motion.div
       ref={ref}
-      className={cn(
-        'transition-[opacity,transform] duration-[600ms] ease-out motion-reduce:transition-none',
-        className,
-      )}
-      style={{
-        opacity: waiting ? 0 : 1,
-        transform: waiting ? `translateX(${offset})` : 'none',
-        transitionDelay: `${delay}s`,
-      }}
+      className={className}
+      initial={false}
+      animate={{ opacity: hidden ? 0 : 1, x: hidden ? offset : 0 }}
+      transition={hidden ? { duration: 0 } : { duration: 0.6, ease: EASE, delay }}
     >
       {children}
-    </div>
+    </motion.div>
   )
 }

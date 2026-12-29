@@ -22,18 +22,16 @@ export function NanoEngineCard() {
   const [mounted, setMounted] = useState(false)
   const frontRef = useRef<HTMLButtonElement>(null)
   const backRef = useRef<HTMLButtonElement>(null)
-  const hasFlipped = useRef(false)
+  const lastFlipped = useRef(flipped)
 
   useEffect(() => {
     setMounted(true)
   }, [])
 
   useEffect(() => {
-    if (!hasFlipped.current) {
-      hasFlipped.current = true
-      return
-    }
-    // Move keyboard focus to whichever face is now showing.
+    // Only react to a real flip; focusing on mount scrolls the page down to the card.
+    if (lastFlipped.current === flipped) return
+    lastFlipped.current = flipped
     if (flipped) backRef.current?.focus()
     else frontRef.current?.focus()
   }, [flipped])

@@ -1,10 +1,10 @@
 'use client'
 
 import Image from 'next/image'
+import { motion, useReducedMotion } from 'framer-motion'
 import { Fragment, useEffect, useState } from 'react'
 import { ButtonLink } from '@/components/button-link'
 import { site, type Work } from '@/lib/content'
-import { cn } from '@/lib/utils'
 
 const SLIDE_INTERVAL_MS = 2000
 
@@ -12,6 +12,7 @@ const MOBILE_FADE_MASK = 'linear-gradient(to bottom, #000 62%, transparent 100%)
 
 export function Hero({ works }: { works: Work[] }) {
   const [index, setIndex] = useState(0)
+  const reduced = useReducedMotion()
   const count = works.length
 
   useEffect(() => {
@@ -29,25 +30,29 @@ export function Hero({ works }: { works: Work[] }) {
     >
       {works.map((work, i) => {
         const active = i === index
-        const fade = cn(
-          'transition-opacity duration-[600ms] ease-in-out motion-reduce:transition-none',
-          active ? 'opacity-100' : 'opacity-0',
-        )
+        const fade = {
+          initial: false,
+          animate: { opacity: active ? 1 : 0 },
+          transition: { duration: reduced ? 0 : 0.6, ease: 'easeInOut' as const },
+        }
 
         if (work.mobileSrc) {
           return (
             <Fragment key={work.src}>
-              <Image
-                src={work.src}
-                alt={work.alt}
-                fill
-                sizes="100vw"
-                preload
-                className={cn(fade, 'hidden object-cover md:block')}
-              />
-              <div
-                className={cn('absolute inset-x-0 top-0 h-[65%] overflow-hidden md:hidden', fade)}
+              <motion.div className="absolute inset-0 hidden md:block" {...fade}>
+                <Image
+                  src={work.src}
+                  alt={work.alt}
+                  fill
+                  sizes="100vw"
+                  preload
+                  className="object-cover"
+                />
+              </motion.div>
+              <motion.div
+                className="absolute inset-x-0 top-0 h-[65%] overflow-hidden md:hidden"
                 aria-hidden={!active}
+                {...fade}
               >
                 <Image
                   src={work.mobileSrc}
@@ -61,21 +66,22 @@ export function Hero({ works }: { works: Work[] }) {
                     WebkitMaskImage: MOBILE_FADE_MASK,
                   }}
                 />
-              </div>
+              </motion.div>
             </Fragment>
           )
         }
 
         return (
-          <Image
-            key={work.src}
-            src={work.src}
-            alt={work.alt}
-            fill
-            sizes="100vw"
-            preload
-            className={cn(fade, 'object-cover')}
-          />
+          <motion.div key={work.src} className="absolute inset-0" {...fade}>
+            <Image
+              src={work.src}
+              alt={work.alt}
+              fill
+              sizes="100vw"
+              preload
+              className="object-cover"
+            />
+          </motion.div>
         )
       })}
 
