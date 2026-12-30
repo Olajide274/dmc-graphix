@@ -74,12 +74,23 @@ export function SiteFooter() {
       </div>
 
       <div className="border-t border-gold/10">
-        <div className="mx-auto flex max-w-[1400px] flex-col gap-1 px-5 py-5 text-xs text-foreground/50 sm:flex-row sm:items-center sm:justify-between md:px-10">
+        <div className="mx-auto flex max-w-[1400px] flex-col gap-1 px-5 pt-5 text-xs text-foreground/50 sm:flex-row sm:items-center sm:justify-between md:px-10">
           <p>
             © {year} {site.name}
           </p>
           <p>{site.location}</p>
         </div>
+        <p className="px-5 pb-2 text-center text-xs leading-relaxed text-foreground/50 md:px-10">
+          Website by{' '}
+          <a
+            href="https://wa.me/2348165212254?text=Hello%20Swift%20Digital%20Services%2C%20I%20saw%20the%20DMC%20Graphix%20Studios%20website%20and%20I%20would%20like%20a%20website%20too."
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-11 items-center text-gold underline decoration-gold/60 underline-offset-4 transition-colors hover:text-gold-highlight hover:decoration-gold-highlight"
+          >
+            Swift Digital Services
+          </a>
+        </p>
       </div>
     </footer>
   )
