@@ -197,6 +197,9 @@ export const about = {
     width: 1200,
     height: 1600,
     alt: 'The founder of DMC Graphix Studios wearing a grey and yellow patterned suit and orange shirt, standing in front of an orange building.',
+    heading: 'About the Founder',
+    name: 'Abdulmanan Bello Yusuf',
+    bio: 'Abdulmanan Bello Yusuf is the founder of DMC GRAPHIX STUDIOS, a creative digital brand based in Kaduna, Nigeria. He holds a BSc in Microbiology from the Federal University of Technology and Vocational Studies (FUTAFS). He specialises in graphic design, AI-powered creativity, digital advertising, video production, automation and storytelling. Through his work, he helps individuals and businesses bring ideas to life through innovative designs and engaging digital experiences.',
   },
   processHeading: 'How we work',
   process: [
