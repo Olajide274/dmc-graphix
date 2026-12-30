@@ -44,8 +44,14 @@ export default function AboutPage() {
                 {about.intro}
               </p>
 
-              <div className="mt-8 border-t border-gold/15 pt-8 md:mt-10 md:pt-10">
-                <h2 className="text-balance font-display text-3xl font-bold tracking-[-0.02em] text-foreground md:text-4xl">
+              <section
+                aria-labelledby="about-founder-heading"
+                className="mt-8 border-t border-gold/15 pt-8 md:mt-10 md:pt-10"
+              >
+                <h2
+                  id="about-founder-heading"
+                  className="text-balance font-display text-3xl font-bold tracking-[-0.02em] text-foreground md:text-4xl"
+                >
                   {about.founder.heading}
                 </h2>
                 <p className="mt-3 font-display text-xl font-semibold tracking-tight text-gold md:text-2xl">
@@ -54,7 +60,7 @@ export default function AboutPage() {
                 <p className="mt-4 text-pretty text-base leading-relaxed text-foreground/75 md:text-lg md:leading-relaxed">
                   {about.founder.bio}
                 </p>
-              </div>
+              </section>
             </Reveal>
           </div>
 
